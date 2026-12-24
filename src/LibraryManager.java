@@ -25,6 +25,7 @@ public class LibraryManager {
     public void showMembers() {
         for (Member member : members) System.out.println(member);
     }
+    // The following methods mix responsibilities of managing loans and sending notifications, violating the Single Responsibility Principle (SRP).
     public void borrowBook(String memberId, String bookId) {
         Member member = findMember(memberId);
         Book book = findBook(bookId);
