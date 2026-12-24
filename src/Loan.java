@@ -1,5 +1,5 @@
 import java.time.LocalDate;
-
+// Represents a loan of a book to a member, including loan date, return date, and fine.
 public class Loan {
     private final String id;
     private final Book book;

@@ -17,6 +17,7 @@ public class LibraryManager {
         members.add(member);
         System.out.println("Member registered: " + member.getName());
     }
+    // The following methods mix responsibilities of managing books, members, loans, and notifications, violating the Single Responsibility Principle (SRP).
     public void showBooks() {
         System.out.println("\n ID     | TITLE                        | AUTHOR               | STATUS");
         System.out.println("--------------------------------------------------------------------------");
@@ -25,6 +26,7 @@ public class LibraryManager {
     public void showMembers() {
         for (Member member : members) System.out.println(member);
     }
+    // The following methods mix responsibilities of managing loans and sending notifications, violating the Single Responsibility Principle (SRP).
     public void borrowBook(String memberId, String bookId) {
         Member member = findMember(memberId);
         Book book = findBook(bookId);
@@ -46,7 +48,7 @@ public class LibraryManager {
             if (loan.getId().equalsIgnoreCase(loanId) && loan.isActive()) {
                 long lateDays = Math.max(0, ChronoUnit.DAYS.between(
                         loan.getLoanDate().plusDays(14), LocalDate.now()));
-                // Hard-coded fine rule makes extension difficult (OCP issue).
+                // Hard-coded fine rule makes extension difficult OCP issue.
                 double fine = lateDays * 50.0;
                 loan.close(LocalDate.now(), fine);
                 loan.getBook().setAvailable(true);
@@ -60,7 +62,7 @@ public class LibraryManager {
     }
     public void showLoans() {
         System.out.println("\n LOAN ID | BOOK                 | MEMBER          | STATUS");
-        System.out.println("---------------------------------------------------------------");
+        System.out.println("--------------------------------------------------------------");
         for (Loan loan : loans) {
             System.out.printf("%-8s | %-20s | %-15s | %s%n", loan.getId(),
                     loan.getBook().getTitle(), loan.getMember().getName(),

@@ -1,3 +1,4 @@
+// Represents a book in the library with an ID, title, author, and availability status.
 public class Book {
     private final String id;
     private String title;
