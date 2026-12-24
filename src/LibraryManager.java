@@ -17,6 +17,7 @@ public class LibraryManager {
         members.add(member);
         System.out.println("Member registered: " + member.getName());
     }
+    // The following methods mix responsibilities of managing books, members, loans, and notifications, violating the Single Responsibility Principle (SRP).
     public void showBooks() {
         System.out.println("\n ID     | TITLE                        | AUTHOR               | STATUS");
         System.out.println("--------------------------------------------------------------------------");
