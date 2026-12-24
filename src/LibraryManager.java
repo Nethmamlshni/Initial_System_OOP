@@ -60,7 +60,7 @@ public class LibraryManager {
     }
     public void showLoans() {
         System.out.println("\n LOAN ID | BOOK                 | MEMBER          | STATUS");
-        System.out.println("---------------------------------------------------------------");
+        System.out.println("--------------------------------------------------------------");
         for (Loan loan : loans) {
             System.out.printf("%-8s | %-20s | %-15s | %s%n", loan.getId(),
                     loan.getBook().getTitle(), loan.getMember().getName(),
