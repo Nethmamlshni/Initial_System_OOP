@@ -46,7 +46,7 @@ public class LibraryManager {
             if (loan.getId().equalsIgnoreCase(loanId) && loan.isActive()) {
                 long lateDays = Math.max(0, ChronoUnit.DAYS.between(
                         loan.getLoanDate().plusDays(14), LocalDate.now()));
-                // Hard-coded fine rule makes extension difficult (OCP issue).
+                // Hard-coded fine rule makes extension difficult OCP issue.
                 double fine = lateDays * 50.0;
                 loan.close(LocalDate.now(), fine);
                 loan.getBook().setAvailable(true);
