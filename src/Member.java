@@ -1,3 +1,4 @@
+// Represents a library member with an ID, name, email, and type.
 public class Member {
     private final String id;
     private final String name;
